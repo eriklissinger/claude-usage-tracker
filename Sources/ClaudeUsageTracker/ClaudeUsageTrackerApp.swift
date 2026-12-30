@@ -133,7 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             syncError: snapshot.synced == nil ? lastSyncError : nil,
             needsLogin: needsLogin,
             onLogin: { [weak self] in self?.openClaudeLogin() },
-            onRefresh: { [weak self] in self?.monitor.refreshNow() },
+            onRefresh: { [weak self] in self?.refreshNow() },
             onQuit: { NSApp.terminate(nil) }
         )
     }
@@ -189,13 +189,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             login.target = self
             menu.addItem(login)
         }
-        let syncNow = NSMenuItem(title: "Sync now", action: #selector(syncNow), keyEquivalent: "s")
-        syncNow.target = self
-        menu.addItem(syncNow)
-
-        menu.addItem(.separator())
-
-        let refresh = NSMenuItem(title: "Refresh transcripts", action: #selector(refreshNow), keyEquivalent: "r")
+        let refresh = NSMenuItem(title: "Refresh", action: #selector(refreshNow), keyEquivalent: "r")
         refresh.target = self
         menu.addItem(refresh)
 
@@ -232,8 +226,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         return item
     }
 
-    @objc private func refreshNow() { monitor.refreshNow() }
-    @objc private func syncNow() { sync.refreshNow() }
+    @objc private func refreshNow() {
+        sync.refreshNow()
+        monitor.refreshNow()
+    }
 
     @objc private func forceBucket(_ sender: NSMenuItem) {
         guard let bucket = HealthBucket(rawValue: sender.tag) else { return }

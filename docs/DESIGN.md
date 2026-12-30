@@ -401,9 +401,7 @@ Whichever window (5h or 7d) has the higher used % drives the bucket and the labe
 ```
 claude.ai sync: live (12s ago)          ← status line, disabled
 ⚠︎ Session expired — open claude.ai…    ← only when the sessionKey lapsed
-Sync now                            ⌘S
-─────────────────────────
-Refresh transcripts                 ⌘R
+Refresh                             ⌘R
 ─────────────────────────
 Quit                                ⌘Q
 ```

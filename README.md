@@ -38,8 +38,7 @@ Click **Always Allow** to silence it permanently. This is how the app reads your
 
 ## Right-click menu
 
-- **Sync now** — force an immediate poll
-- **Refresh transcripts** — force a re-scan of local JSONL files
+- **Refresh** — poll claude.ai now and re-scan local JSONL files (same as the popover button)
 
 ## How it works
 
