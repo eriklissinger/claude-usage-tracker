@@ -95,7 +95,9 @@ public final class ClaudeUsageSync {
         }
 
         let orgID = try resolveOrgID(cookies: cookies)
-        let usage = try parse(get("organizations/\(orgID)/usage", cookies: cookies))
+        let body = try get("organizations/\(orgID)/usage", cookies: cookies)
+        let usage = try parse(body)
+        UsageHistory.record(body)
 
         // An org reading all-zero is the symptom of tracking the wrong one, so
         // drop the cache and re-probe next poll. Single-org accounts can't be
